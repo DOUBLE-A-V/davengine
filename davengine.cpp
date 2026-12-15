@@ -205,10 +205,15 @@ void Davengine::InitDavengine(int newWindowWidth, int newWindowHeight,
 }
 
 void Davengine::Mainloop() {
+  GetMousePosition();
   while (!WindowShouldClose()) {
     deltaTime = GetFrameTime();
     for (ValuePhysics *v : valuesPhysics) {
       v->Update(deltaTime);
+    }
+    for (Object *obj : allObjects) {
+      if (obj->parent == nullptr)
+        obj->UpdateModifiers();
     }
     BeginDrawing();
     ClearBackground(bgColor);
@@ -225,10 +230,6 @@ void Davengine::Mainloop() {
     realCamera->zoom *= camera->zoom;
     realCamera->rotation = camera->rotation;
     BeginMode2D(*realCamera);
-    for (Object *obj : allObjects) {
-      if (obj->parent == nullptr)
-        obj->UpdateModifiers();
-    }
     for (Object *obj : allObjects) {
       if (obj->parent == nullptr)
         obj->DrawModifiers();

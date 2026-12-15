@@ -22,8 +22,9 @@ void Container::DrawInterface() {
 
     float sinRot = sin((props->rotation + 90) * radian);
     float cosRot = cos((props->rotation + 90) * radian);
-
+    cout << "dildo 1" << endl;
     if (!hasConstraintor) {
+      cout << "fuck niggers" << endl;
       child->props->scale =
           Vector2{child->props->localScale.x * props->scale.x,
                   child->props->localScale.y * props->scale.y};
@@ -35,7 +36,7 @@ void Container::DrawInterface() {
                                   props->scale.x;
 
       child->props->position.y =
-          props->position.y + (-child->props->localPosition.y * sinRot +
+          props->position.y - (child->props->localPosition.y * sinRot +
                                child->props->localPosition.x * cosRot) *
                                   props->scale.y;
     } else {
@@ -59,7 +60,7 @@ void Container::DrawInterface() {
                                     props->scale.x;
 
         child->props->position.y =
-            props->position.y + (child->props->localPosition.y * sinRot +
+            props->position.y - (child->props->localPosition.y * sinRot +
                                  child->props->localPosition.x * cosRot) *
                                     props->scale.y;
       }
@@ -82,7 +83,6 @@ void Container::Draw() {
 
     float sinRot = sin((props->rotation + 90) * radian);
     float cosRot = cos((props->rotation + 90) * radian);
-
     if (!hasConstraintor) {
       child->props->scale =
           Vector2{child->props->localScale.x * props->scale.x,
@@ -91,11 +91,10 @@ void Container::Draw() {
       child->props->rotation = props->rotation + child->props->localRotation;
       child->props->position.x =
           props->position.x + (child->props->localPosition.x * sinRot +
-                               child->props->localPosition.y * cosRot) *
+                               child->props->localPosition.y * -cosRot) *
                                   props->scale.x;
-
       child->props->position.y =
-          props->position.y + (-child->props->localPosition.y * sinRot +
+          props->position.y + (child->props->localPosition.y * sinRot +
                                child->props->localPosition.x * cosRot) *
                                   props->scale.y;
     } else {
@@ -115,7 +114,7 @@ void Container::Draw() {
       } else {
         child->props->position.x =
             props->position.x + (child->props->localPosition.x * sinRot +
-                                 child->props->localPosition.y * cosRot) *
+                                 child->props->localPosition.y * -cosRot) *
                                     props->scale.x;
 
         child->props->position.y =
