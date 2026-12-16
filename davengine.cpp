@@ -121,8 +121,8 @@ TextureAsset *Davengine::GetTextureAsset(string name) {
 
 Vector2 Davengine::GetMouseWorldPosition() {
   Vector2 mousepos = GetMousePosition();
-  return Vector2{mousepos.x - realCamera->offset.x,
-                 -mousepos.y + realCamera->offset.y};
+  return Vector2{(mousepos.x - realCamera->offset.x) / realCamera->zoom,
+                 (-mousepos.y + realCamera->offset.y) / realCamera->zoom};
 }
 
 ValuePhysics *Davengine::CreateValuePhysics(float *valueptr, float targetval) {
@@ -205,21 +205,24 @@ void Davengine::InitDavengine(int newWindowWidth, int newWindowHeight,
 }
 
 void Davengine::Mainloop() {
-  GetMousePosition();
+  GetMouseWorldPosition();
   while (!WindowShouldClose()) {
     deltaTime = GetFrameTime();
-    for (ValuePhysics *v : valuesPhysics) {
+    vector<ValuePhysics *> tmpValuesPhysics = valuesPhysics;
+    vector<Object *> tmpObjects = allObjects;
+    for (ValuePhysics *v : tmpValuesPhysics) {
       v->Update(deltaTime);
     }
-    for (Object *obj : allObjects) {
+
+    for (Object *obj : tmpObjects) {
       if (obj->parent == nullptr)
         obj->UpdateModifiers();
     }
+
     BeginDrawing();
     ClearBackground(bgColor);
     realCamera->offset = Vector2{-camera->offset.x + windowWidth / 2,
                                  -camera->offset.y + windowHeight / 2};
-
     float windowWidthRatio = windowWidth / refScreenWidth;
     float windowHeightRatio = windowHeight / refScreenHeight;
 
@@ -229,14 +232,15 @@ void Davengine::Mainloop() {
       realCamera->zoom = windowWidthRatio;
     realCamera->zoom *= camera->zoom;
     realCamera->rotation = camera->rotation;
+
     BeginMode2D(*realCamera);
-    for (Object *obj : allObjects) {
+    for (Object *obj : tmpObjects) {
       if (obj->parent == nullptr)
         obj->DrawModifiers();
     }
 
     EndMode2D();
-    for (Object *obj : allObjects) {
+    for (Object *obj : tmpObjects) {
       if (obj->parent == nullptr)
         obj->DrawInterfaceModifiers();
     }
